@@ -187,7 +187,7 @@ footer {padding-block:25px;font-size:.9rem}
 .scope-list summary:focus-visible {outline: 3px solid #9a7aff; outline-offset: 4px}
 
 @media (max-width: 700px) {
-  .wrap {width: min(100% - 36px, 520px)}
+  .wrap {width: min(100% - clamp(36px, 11vw, 60px), 520px)}
   header {position: sticky; top: 0; z-index: 4; background: #f7f8faf7}
   [id] {scroll-margin-top: 75px}
   .nav {min-height: 60px; flex-wrap: wrap}
@@ -207,33 +207,53 @@ footer {padding-block:25px;font-size:.9rem}
   #site-nav[hidden] {display: none}
   .desktop-intro {display: none}
   .mobile-intro {display: inline}
-  .hero {
-    background: radial-gradient(ellipse at 50% 55%, #e3def3 0, #eeeef6 32%, #f7f8fa 70%);
-  }
   .hero-inner {
-    min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr);
-    justify-items: center; padding: 36px 0 32px; text-align: center;
-    grid-template-areas: "label" "title" "art" "description" "actions";
+    display: block;
+    min-height: 0;
+    padding: clamp(38px, 10vw, 62px) 0 0;
   }
-  .intro {display: contents}
-  .intro .kicker {grid-area: label; margin: 0 0 14px; color: #5c516e; letter-spacing: .045em}
-  .intro .rule {display: none}
-  h1 {grid-area: title; font-size: clamp(3rem, 12.6vw, 4.8rem); line-height: .98}
-  .sculpture {grid-area: art; width: min(79%, 286px); aspect-ratio: 1.45; margin: 12px 0 21px; pointer-events: none}
-  .cap {transform: translateZ(43px)}
-  .base {transform: translateZ(-32px)}
-  .intro .lead {grid-area: description; max-width: 36ch; margin: 5px 0 20px; font-size: 1rem; line-height: 1.48}
-  .actions {grid-area: actions; justify-content: center; gap: 7px 17px}
+  .intro .kicker {
+    margin-bottom: 19px;
+    color: #565260;
+    letter-spacing: .045em;
+  }
+  h1 {
+    font-size: clamp(2.65rem, 12.95vw, 4.6rem);
+    line-height: .99;
+    letter-spacing: -.069em;
+  }
+  .intro .lead {
+    max-width: 34ch;
+    margin: 18px 0 18px;
+    font-size: 1.03rem;
+    line-height: 1.5;
+  }
+  .actions {gap: 6px 18px}
+  .sculpture {
+    width: min(112%, 480px);
+    height: clamp(192px, 55vw, 270px);
+    margin: 12px 0 0 auto;
+    pointer-events: none;
+  }
+  .assembly {
+    inset: -9% auto auto 7%;
+    width: 103%;
+    aspect-ratio: 1.6;
+  }
+  .shadow {left: 35%; right: -8%; bottom: -12%; height: 26%}
+  .cap {transform: translateZ(48px)}
+  .base {transform: translateZ(-36px)}
+  .engraving span {width: clamp(44px, 12vw, 62px); height: clamp(10px, 2.8vw, 14px)}
   .actions a, .service-grid a, .quote-email, footer a {display: inline-flex; align-items: center; min-height: 44px}
   .actions .button {padding: 13px 18px}
   .actions .under, .service-grid .under {padding-bottom: 0; background-position: 0 76%}
   h2 {font-size: clamp(2.15rem, 9.1vw, 3.2rem); line-height: 1.04}
   .kicker {margin-bottom: 12px}
-  .product {padding: 20px 0 36px}
+  .product {padding: 22px 0 42px}
   .product-bar {padding: 0 0 15px; flex-wrap: wrap; align-items: center}
   .status {font-family: inherit; max-width: 18ch; text-align: end}
   .product-grid, .service-grid, .contact .wrap, .scope-layout, .audit-grid {grid-template-columns: minmax(0, 1fr); gap: 20px}
-  .product-grid {padding-top: 26px}
+  .product-grid {padding-top: 32px; gap: 26px}
   .product-grid > div:first-child > p:last-child {margin-bottom: 0}
   .product-grid > div:first-child > p:last-child, article p, .contact p, .section-copy, .scope-list p, .audit-grid p {font-size: 1rem}
   .review {border-radius: 17px}
@@ -241,9 +261,10 @@ footer {padding-block:25px;font-size:.9rem}
   .review-controls:not([hidden]) {display: grid; grid-template-columns: 1.4fr 1fr}
   .decision-button,.reset-demo {min-height: 44px}
   .decision-button {padding: 9px}
-  .services, .audit, .scoping {padding-block: 44px}
+  .services, .audit, .scoping {padding-block: clamp(46px, 13vw, 70px)}
   .service-grid {margin-top: 22px}
-  .service-grid article {background: var(--paper); border: 1px solid #e2e1e8; border-radius: 17px; padding: 20px}
+  .service-grid article {padding: 23px 0 0}
+  .service-grid h3 {max-width: 17ch; font-size: clamp(1.65rem, 7.2vw, 2.2rem)}
   article p {margin: 10px 0 4px}
   .scope-list details {padding: 0}
   .scope-list details:last-child {border-bottom: 1px solid var(--edge)}
