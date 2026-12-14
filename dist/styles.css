@@ -15,7 +15,7 @@ a:focus-visible {outline:3px solid #9a7aff;outline-offset:5px}
 a:hover {text-decoration:underline;text-underline-offset:4px}
 .wrap {width:min(1240px,89%);margin-inline:auto}
 header {background:var(--paper);border-bottom:1px solid var(--edge)}
-.nav,nav,.brand,.actions,.product-bar,.product-name,.review-top,.decision,footer {display:flex;align-items:center}
+.nav,nav,.brand,.actions,.product-bar,.product-name,footer {display:flex;align-items:center}
 .nav {min-height:76px;justify-content:space-between}
 .brand {gap:10px;font-weight:690;font-size:1.38rem;letter-spacing:-.065em}
 .symbol,.engraving {display:grid;gap:2px;transform:skewY(-22deg)}
@@ -27,7 +27,7 @@ nav {gap:30px;font-size:.91rem;font-weight:540}
 .hero {background:var(--paper);overflow:hidden}
 .hero-inner {display:grid;grid-template-columns:1.06fr 1fr;align-items:center;min-height:clamp(485px,43vw,650px);padding-block:42px}
 .intro {position:relative;z-index:1}
-.kicker,.status,.review small,.evidence strong {font:600 .875rem/1.4 "IBM Plex Mono",ui-monospace,monospace}
+.kicker,.status {font:600 .875rem/1.4 "IBM Plex Mono",ui-monospace,monospace}
 .kicker {margin:0 0 22px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
 .rule {display:inline-block;vertical-align:middle;width:24px;height:2px;background:var(--accent);margin-right:5px}
 h1,h2,h3,.review-title {margin:0;letter-spacing:-.065em;line-height:1.02;font-weight:575}
@@ -37,7 +37,7 @@ h1 {font-size:clamp(3.6rem,6.65vw,6.45rem)}
 .actions {gap:23px;flex-wrap:wrap}
 .button,.under {font-weight:580;font-size:.96rem}
 .button {display:inline-block;background:#1c1c24;color:white;padding:14px 22px}
-.button:hover {background:#373145;text-decoration:none}
+
 .under {text-decoration:underline;text-underline-offset:5px;text-decoration-color:#aaa6bb}
 .sculpture {position:relative;isolation:isolate;min-width:0;aspect-ratio:1.25}
 .shadow {position:absolute;left:15%;right:15%;bottom:8%;height:15%;border-radius:50%;background:#29213745;filter:blur(20px)}
@@ -53,20 +53,55 @@ h1 {font-size:clamp(3.6rem,6.65vw,6.45rem)}
 .product-bar {padding-bottom:23px;border-bottom:1px solid #ffffff29;gap:12px}
 .product-name {gap:10px;font-size:1.45rem;letter-spacing:-.05em;font-weight:600}
 .vmark {width:23px;height:24px;background:linear-gradient(135deg,#e7ddff,#ab8ce0);clip-path:polygon(0 0,47% 32%,53% 69%,79% 15%,100% 0,62% 100%,48% 100%)}
-.status,.review small {font-size:.875rem;color:#d1c9e3;font-weight:450}
+.status {font-size:.875rem;color:#d1c9e3;font-weight:450}
 .product-grid {display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:7%;padding-top:42px}
 .product-grid .kicker {color:#c1b3e6}
 h2 {font-size:clamp(2.65rem,4.4vw,4.5rem)}
 .product-grid>div:first-child>p:last-child {color:#c5c5cf;max-width:480px}
-.review {background:linear-gradient(140deg,#302e39,#232129);border:1px solid #48424f;border-radius:18px;padding:23px 28px;box-shadow:0 25px 45px #08080d2e}
-.review-top {gap:10px;border-bottom:1px solid #514c5b;padding-bottom:16px}
-.review-title {font-size:1.65rem;margin-top:22px}
-.review-sub {color:#c3bdcf;margin:7px 0 18px}
-.evidence {border-left:2px solid #8c79ba;padding-left:14px;margin:15px 0}
-.evidence strong {color:#d9c8ff;font-size:.875rem}
-.evidence p {line-height:1.45;margin:5px 0}
-.decision {gap:9px;font-size:.92rem;margin-top:18px;color:#ddd6eb}
-.ring {width:11px;height:11px;border-radius:50%;border:1.5px solid #beaed9}
+/* Vespera product preview */
+.review {
+  overflow: hidden;
+  color: #22212b;
+  background: #faf9fc;
+  border: 1px solid #676172;
+  border-radius: 17px;
+  box-shadow: 0 18px 48px #08060e54;
+}
+.app-bar, .app-bar b, .review-heading, .person, .review-controls {
+  display: flex;
+  align-items: center;
+}
+.app-bar, .review-heading {justify-content: space-between; gap: 10px}
+.app-bar {background: #2d2938; padding: 12px 20px; color: #f5f0ff}
+.app-bar b {gap: 8px; letter-spacing: -.04em}
+.app-bar .vmark {width: 16px; height: 17px}
+.app-bar > span, .app-path, .review-status, .ai-label,
+.person small, .access-record dt {font-size: .875rem}
+.app-bar > span {color: #d6cce9}
+.app-paper {padding: clamp(17px, 2vw, 30px)}
+.app-path, .person small, .access-record dt {color: #5d5967}
+.app-path span {margin-inline: 6px; color: #96909e}
+.review-heading {margin: 10px 0 20px}
+.review-heading h3 {font-size: clamp(1.65rem, 2.3vw, 2.15rem)}
+.review-status {background: #ebe7f4; color: #51416a; border-radius: 99px; padding: 4px 10px}
+.person {gap: 10px; line-height: 1.4}
+.person small, .recommendation strong {display: block}
+.avatar {background: #eadcce; color: #5d4738; border-radius: 50%; padding: 11px; font-weight: 600}
+.access-record {display: grid; grid-template-columns: 1fr 1fr; border-block: 1px solid #dedbe4; margin: 16px 0; padding: 12px 0}
+.access-record dd {margin: 4px 0 0; font-weight: 550}
+.recommendation {padding: 14px 16px; background: #efecf7; border-radius: 10px}
+.ai-label {color: #574588; font-weight: 600}
+.recommendation strong {margin-top: 5px}
+.recommendation ul {padding-left: 18px; margin: 8px 0 0; line-height: 1.45; color: #484252}
+.review-controls {gap: 8px; flex-wrap: wrap; margin-top: 16px}
+.decision-button, .reset-demo {cursor: pointer; font: inherit; font-weight: 550}
+.decision-button {font-size: .9rem; padding: 10px 15px; border: 1px solid #ccc6d5; border-radius: 99px}
+.approve {background: #44375d; color: white; border-color: #44375d}
+.keep {background: white; color: #363041}
+.reset-demo {padding: 6px 0; border: 0; background: transparent; color: var(--accent); text-decoration: underline; text-underline-offset: 4px}
+.review-result {line-height: 1.45; margin: 14px 0 3px}
+.review-result:empty, [hidden] {display: none}
+button:focus-visible {outline: 3px solid #8f71cd; outline-offset: 3px}
 .services {padding-block:80px}
 .service-grid,.contact .wrap {display:grid;grid-template-columns:1fr 1fr;gap:8%}
 .service-grid {margin-top:40px}
@@ -84,8 +119,6 @@ footer {padding-block:25px;font-size:.9rem}
  .hero-inner {grid-template-columns:1fr .8fr}
  .wrap {width:90%}
  .product-grid {gap:28px;grid-template-columns:1fr 1fr}
- .review {padding:18px}
- .review-top {flex-wrap:wrap}
 }
 @media(max-width:640px) {
  .nav {min-height:65px}
@@ -113,4 +146,46 @@ footer {padding-block:25px;font-size:.9rem}
  .brand {gap:5px}
  nav {gap:9px}
  .contact-nav {border:0;padding:0}
+}
+
+/* Keep motion on the controls that visitors can act on. */
+:is(.button, .contact-nav, .decision-button) {
+  transition: transform 200ms cubic-bezier(.2,.75,.25,1),
+              box-shadow 200ms ease, background-color 180ms ease;
+}
+:is(.button, .contact-nav, .decision-button):focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px #34254b29;
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(.button, .contact-nav, .decision-button):hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px #34254b30;
+    text-decoration: none;
+  }
+  :is(.button, .approve):hover {background-color: #503c68}
+  :is(.contact-nav, .keep):hover {background-color: #eeebf5}
+}
+:is(.button, .contact-nav, .decision-button):active {
+  transform: translateY(1px) scale(.97);
+  box-shadow: 0 1px 3px #34254b22;
+  transition-duration: 70ms;
+}
+.under {
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-size: 0 2px;
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  padding-bottom: 4px;
+  transition: background-size 240ms ease, color 180ms ease;
+}
+.under:focus-visible, .under:active {background-size: 100% 2px; color: var(--accent)}
+@media (hover: hover) {
+  .under:hover {background-size: 100% 2px; color: var(--accent)}
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.button, .contact-nav, .decision-button, .under) {transition: none}
+  :is(.button, .contact-nav, .decision-button):is(:hover, :active, :focus-visible) {
+    transform: none;
+  }
 }

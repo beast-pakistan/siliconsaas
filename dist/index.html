@@ -7,6 +7,7 @@
 <meta name="description" content="Siliconsaas builds independent SaaS products and client-owned software, and improves the security and running costs of AI-built apps.">
 <title>Siliconsaas — Software development studio</title>
 <link rel="stylesheet" href="styles.css">
+<script defer src="review.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -25,12 +26,18 @@
 <section class="product" id="vespera"><div class="wrap">
 <div class="product-bar"><span class="product-name"><span class="vmark" aria-hidden="true"></span>Vespera</span><span class="status">In development · Beta coming next</span></div>
 <div class="product-grid"><div><p class="kicker">Access reviews for agencies</p><h2>The project ended.<br>Who still has access?</h2><p>Vespera helps agencies review access to client accounts after a project wraps. AI recommends whose access to revoke and shows its reasoning. Your administrator makes the decision.</p></div>
-<div class="review"><div class="review-top"><b>Access review</b><small>Illustrative example</small></div>
-<p class="review-title">Client workspace</p><p class="review-sub">Project complete · Contractor access</p>
-<div class="evidence"><strong>AI recommendation</strong><p>Revoke the contractor’s access.</p></div>
-<div class="evidence"><strong>Supporting evidence</strong><p>The project has ended. The contractor still has access to the client account.</p></div>
-<div class="decision"><span class="ring" aria-hidden="true"></span>Awaiting administrator decision</div>
-</div></div></div></section>
+<section class="review" aria-label="Interactive Vespera product mockup">
+<div class="app-bar"><b><span class="vmark" aria-hidden="true"></span> Vespera</b><span>Interactive demo</span></div>
+<div class="app-paper">
+<div class="app-path">Studio North <span>/</span> Client access</div>
+<div class="review-heading"><h3>Access review</h3><span class="review-status" data-status>Pending</span></div>
+<div class="person"><span class="avatar" aria-hidden="true">JL</span><div><strong>Jamie Lee</strong><small>Contractor · Brand design</small></div></div>
+<dl class="access-record"><div><dt>Client workspace</dt><dd>Meridian</dd></div><div><dt>Permission</dt><dd>Editor</dd></div></dl>
+<div class="recommendation"><span class="ai-label">AI recommendation</span><strong>Revoke editor access</strong><ul><li>The Meridian project is marked complete.</li><li>Jamie still has editor access to its workspace.</li></ul></div>
+<div class="review-controls" data-actions hidden><button class="decision-button approve" type="button" data-choice="revoke">Approve revocation</button><button class="decision-button keep" type="button" data-choice="keep">Keep access</button></div>
+<p class="review-result" role="status" aria-live="polite" data-result></p>
+<button type="button" class="reset-demo" data-reset hidden>Reset demo</button>
+</div></section></div></div></section>
 <section class="services wrap" id="services"><p class="kicker">Services</p><h2>Build a product.<br>Improve an existing one.</h2>
 <div class="service-grid"><article><h3>Custom software development</h3><p>Bring us a workflow your team has outgrown or a product you want to launch. We develop the software for you, and you own it.</p><a class="under" href="mailto:project@siliconsaas.com?subject=Custom%20software%20project">Discuss a build</a></article>
 <article><h3>AI app improvements</h3><p>We look for exposed API keys that could lead to unexpected charges and routine AI tasks that use more tokens than they need. Then we help fix what’s driving the cost.</p><a class="under" href="mailto:project@siliconsaas.com?subject=AI%20app%20review">Discuss an app review</a></article></div></section>
