@@ -8,16 +8,18 @@
 <title>Siliconsaas — Software development studio</title>
 <link rel="stylesheet" href="styles.css">
 <script defer src="review.js"></script>
+<script defer src="mobile.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap nav">
 <a class="brand" href="#main" aria-label="Siliconsaas home"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i></span>Siliconsaas</a>
-<nav aria-label="Main navigation"><a href="#vespera">Our product</a><a href="#services">Services</a><a href="#pricing" class="pricing-nav">Pricing</a><a class="contact-nav" href="mailto:project@siliconsaas.com">Get in touch</a></nav>
+<button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav" hidden>Menu<span class="menu-icon" aria-hidden="true"></span></button>
+<nav id="site-nav" aria-label="Main navigation"><a href="#vespera">Our product</a><a href="#services">Services</a><a class="mobile-process" href="#process">How we work</a><a href="#pricing">Pricing</a><a class="contact-nav" href="mailto:project@siliconsaas.com">Get in touch</a></nav>
 </div></header>
 <main id="main">
 <section class="hero"><div class="wrap hero-inner">
-<div class="intro"><p class="kicker"><span class="rule"></span> Software development studio</p>
+<div class="intro"><p class="kicker"><span class="rule"></span> <span class="desktop-intro">Software development studio</span><span class="mobile-intro">Founder-led studio · Pakistan</span></p>
 <h1>Our products.<br>Your software.</h1>
 <p class="lead">We build our own SaaS products, develop software you own, and help reduce the cost of running your AI apps.</p>
 <div class="actions"><a class="button" href="mailto:project@siliconsaas.com">Discuss a project</a><a class="under" href="#vespera">Explore Vespera</a></div></div>
@@ -41,12 +43,14 @@
 <section class="services wrap" id="services"><p class="kicker">Services</p><h2>Build a product.<br>Improve an existing one.</h2>
 <div class="service-grid"><article><h3>Custom software development</h3><p>Bring us a workflow your team has outgrown or a product you want to launch. We develop the software for you, and you own it.</p><a class="under" href="mailto:project@siliconsaas.com?subject=Custom%20software%20project">Discuss a build</a></article>
 <article><h3>AI app improvements</h3><p>We look for exposed API keys that could lead to unexpected charges and routine AI tasks that use more tokens than they need. Then we help fix what’s driving the cost.</p><a class="under" href="mailto:project@siliconsaas.com?subject=AI%20app%20review">Discuss an app review</a></article></div></section>
-<section class="scoping" aria-labelledby="scoping-title"><div class="wrap scope-layout">
-<div><p class="kicker">Custom builds</p><h2 id="scoping-title">What goes into<br>your project?</h2>
-<p class="section-copy">A useful starting point is one task your software should make easier. The people who do it, the tools they use, and the result they need give us a scope to discuss.</p></div>
-<dl class="scope-list"><div><dt>The workflow</dt><dd>Walk us through a typical day. Where does someone switch tools, copy information, or wait for a handoff?</dd></div>
-<div><dt>The first version</dt><dd>Which part needs to work at launch? A focused first release gives us a clear set of features to quote.</dd></div>
-<div><dt>The handover</dt><dd>You own the software we build for you. We discuss where it will run and who on your team will manage it.</dd></div></dl>
+<section class="scoping" id="process" aria-labelledby="scoping-title"><div class="wrap scope-layout">
+<div><p class="kicker">How we work</p><h2 id="scoping-title">What goes into<br>your project?</h2>
+<p class="section-copy">Start with one task your software should make easier. We discuss who does it, the tools they use, and what a successful result looks like.</p></div>
+<div class="scope-list">
+<details open><summary>The workflow</summary><p>Walk us through a typical day. Where does someone switch tools, copy information, or wait for a handoff?</p></details>
+<details open><summary>The scope and quote</summary><p>We agree on the features, delivery timeline, and how you’ll check the finished work. Your quotation is based on that scope.</p></details>
+<details open><summary>Ownership and support</summary><p>You own the software we build for you. Before development begins, we agree on handover and what support your project needs.</p></details>
+</div>
 </div></section>
 <section class="audit wrap" aria-labelledby="audit-title">
 <p class="kicker">Inside an AI app review</p><h2 id="audit-title">Why does a small task<br>use so many tokens?</h2>
