@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">SiliconSaaS — Know who still has access.</title>
+  <desc id="desc">SiliconSaaS builds Vespera and client-owned software.</desc>
+  <defs>
+    <radialGradient id="wash" cx="85%" cy="42%" r="75%">
+      <stop offset="0" stop-color="#e4daf8"/>
+      <stop offset=".42" stop-color="#f1eff7"/>
+      <stop offset="1" stop-color="#f7f8fa"/>
+    </radialGradient>
+    <linearGradient id="violet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a89ae8"/>
+      <stop offset="1" stop-color="#58498b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#wash)"/>
+  <rect x="64" y="54" width="30" height="7" rx="2" fill="#17191e" transform="skewY(-22)"/>
+  <rect x="69" y="69" width="30" height="7" rx="2" fill="#17191e" transform="skewY(-22)"/>
+  <rect x="74" y="84" width="30" height="7" rx="2" fill="#17191e" transform="skewY(-22)"/>
+  <text x="122" y="87" fill="#17191e" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="700" letter-spacing="-1.5">SiliconSaaS</text>
+  <text x="74" y="245" fill="#5e526e" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" letter-spacing="3">VESPERA BY SILICONSAAS</text>
+  <text x="70" y="330" fill="#17191e" font-family="Arial, Helvetica, sans-serif" font-size="72" font-weight="700" letter-spacing="-4">Know who still</text>
+  <text x="70" y="407" fill="#17191e" font-family="Arial, Helvetica, sans-serif" font-size="72" font-weight="700" letter-spacing="-4">has access.</text>
+  <rect x="790" y="170" width="300" height="230" rx="20" fill="#2d2938" opacity=".96"/>
+  <rect x="817" y="221" width="246" height="42" rx="9" fill="#f0ecf8"/>
+  <rect x="817" y="280" width="246" height="67" rx="12" fill="#554578"/>
+  <circle cx="849" cy="242" r="8" fill="#9b82cb"/>
+  <circle cx="849" cy="314" r="8" fill="#c8bbef"/>
+  <text x="870" y="248" fill="#3c3548" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700">Access review</text>
+  <text x="870" y="321" fill="#f7f2ff" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700">AI recommendation</text>
+  <text x="870" y="345" fill="#d7c9f0" font-family="Arial, Helvetica, sans-serif" font-size="13">Review editor access</text>
+  <text x="74" y="553" fill="#66616d" font-family="Arial, Helvetica, sans-serif" font-size="18">Software products · Client-owned builds · AI app improvements</text>
+</svg>

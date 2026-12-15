@@ -4,12 +4,20 @@
   --paper: #f7f8fa;
   --accent: #5243a0;
   --edge: #d4d5da;
+  --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", sans-serif;
+  --font-mono: "SF Mono", "IBM Plex Mono", ui-monospace, monospace;
   color: var(--ink);
-  font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font-ui);
   font-synthesis: none;
+  text-rendering: optimizeLegibility;
 }
 * {box-sizing:border-box}
-body {margin:0;background:#fff}
+html {font-size: 16px; -webkit-font-smoothing: antialiased; text-size-adjust: 100%}
+body {margin:0;background:#fff;animation:page-in 420ms cubic-bezier(.22,.61,.36,1) both}
+body {font-size: 1rem; line-height: 1.45}
+a,button {-webkit-tap-highlight-color:transparent}
+@keyframes page-in {from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 a {color:inherit;text-decoration:none}
 a:focus-visible {outline:3px solid #9a7aff;outline-offset:5px}
 a:hover {text-decoration:underline;text-underline-offset:4px}
@@ -17,25 +25,28 @@ a:hover {text-decoration:underline;text-underline-offset:4px}
 header {background:var(--paper);border-bottom:1px solid var(--edge)}
 .nav,nav,.brand,.actions,.product-bar,.product-name,footer {display:flex;align-items:center}
 .nav {min-height:76px;justify-content:space-between}
-.brand {gap:10px;font-weight:690;font-size:1.38rem;letter-spacing:-.065em}
+.brand {gap:10px;font-weight:650;font-size:1.38rem;letter-spacing:-.045em}
+.brand:not(:has(.symbol))::before {content:"";display:block;width:22px;height:19px;transform:skewY(-22deg);background:linear-gradient(currentColor 0 5px,transparent 5px 7px,currentColor 7px 12px,transparent 12px 14px,currentColor 14px 19px);border-radius:1px}
 .symbol,.engraving {display:grid;gap:2px;transform:skewY(-22deg)}
 .symbol i,.engraving span {display:block;width:22px;height:5px;background:currentColor;border-radius:1px}
 .symbol i:nth-child(2),.engraving span:nth-child(2) {transform:translateX(3px)}
-nav {gap:30px;font-size:.91rem;font-weight:540}
+nav {gap:30px;font-size:.91rem;font-weight:500;letter-spacing:-.01em}
 .contact-nav,.button {border-radius:99px;padding:11px 20px}
 .contact-nav {border:1px solid #bfc1c9}
 .hero {background:var(--paper);overflow:hidden}
 .hero-inner {display:grid;grid-template-columns:1.06fr 1fr;align-items:center;min-height:clamp(485px,43vw,650px);padding-block:42px}
 .intro {position:relative;z-index:1}
-.kicker,.status {font:600 .875rem/1.4 "IBM Plex Mono",ui-monospace,monospace}
+.kicker,.status {font:600 .75rem/1.45 var(--font-mono)}
 .kicker {margin:0 0 22px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
 .rule {display:inline-block;vertical-align:middle;width:24px;height:2px;background:var(--accent);margin-right:5px}
-h1,h2,h3,.review-title {margin:0;letter-spacing:-.065em;line-height:1.02;font-weight:575}
-h1 {font-size:clamp(3.6rem,6.65vw,6.45rem)}
-.lead,.product-grid>div:first-child>p:last-child,article p,.contact p {font-size:1.13rem;line-height:1.55;color:var(--muted)}
+h1,h2,h3,.review-title {font-family: var(--font-display); margin:0; letter-spacing:-.062em; line-height:1.01; font-weight:650}
+h1 {font-size:clamp(3.6rem,6.65vw,6.45rem); text-wrap: balance}
+.lead,.product-grid>div:first-child>p:last-child,article p,.contact p {font-size:1.08rem;line-height:1.52;color:var(--muted);letter-spacing:-.012em}
 .lead {max-width:470px;margin:23px 0 28px}
+.hero-note {display: flex; align-items: center; gap: 7px; margin: -14px 0 24px; color: #6b6573; font-size: .8rem; letter-spacing: .01em}
+.hero-note .signal-dot {width: 6px; height: 6px; margin: 0; background: #8770ad}
 .actions {gap:23px;flex-wrap:wrap}
-.button,.under {font-weight:580;font-size:.96rem}
+.button,.under {font-weight:600;font-size:.94rem;letter-spacing:-.01em}
 .button {display:inline-block;background:#1c1c24;color:white;padding:14px 22px}
 
 .under {text-decoration:underline;text-underline-offset:5px;text-decoration-color:#aaa6bb}
@@ -56,7 +67,7 @@ h1 {font-size:clamp(3.6rem,6.65vw,6.45rem)}
 .status {font-size:.875rem;color:#d1c9e3;font-weight:450}
 .product-grid {display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:7%;padding-top:42px}
 .product-grid .kicker {color:#c1b3e6}
-h2 {font-size:clamp(2.65rem,4.4vw,4.5rem)}
+h2 {font-size:clamp(2.65rem,4.4vw,4.5rem); text-wrap: balance}
 .product-grid>div:first-child>p:last-child {color:#c5c5cf;max-width:480px}
 /* Vespera product preview */
 .review {
@@ -65,20 +76,21 @@ h2 {font-size:clamp(2.65rem,4.4vw,4.5rem)}
   background: #faf9fc;
   border: 1px solid #676172;
   border-radius: 17px;
-  box-shadow: 0 18px 48px #08060e54;
+  box-shadow: 0 28px 70px #08060e54, 0 2px 5px #08060e30;
+  transform: translateY(4px);
 }
 .app-bar, .app-bar b, .review-heading, .person, .review-controls {
   display: flex;
   align-items: center;
 }
 .app-bar, .review-heading {justify-content: space-between; gap: 10px}
-.app-bar {background: #2d2938; padding: 12px 20px; color: #f5f0ff}
+.app-bar {background: #292532; padding: 13px 20px; color: #f5f0ff; box-shadow: inset 0 -1px #ffffff12}
 .app-bar b {gap: 8px; letter-spacing: -.04em}
 .app-bar .vmark {width: 16px; height: 17px}
 .app-bar > span, .app-path, .review-status, .ai-label,
 .person small, .access-record dt {font-size: .875rem}
 .app-bar > span {color: #d6cce9}
-.app-paper {padding: clamp(17px, 2vw, 30px)}
+.app-paper {padding: clamp(20px, 2.4vw, 32px); background: linear-gradient(145deg, #ffffff 0%, #faf9fd 72%)}
 .app-path, .person small, .access-record dt {color: #5d5967}
 .app-path span {margin-inline: 6px; color: #96909e}
 .review-heading {margin: 10px 0 20px}
@@ -89,7 +101,16 @@ h2 {font-size:clamp(2.65rem,4.4vw,4.5rem)}
 .avatar {background: #eadcce; color: #5d4738; border-radius: 50%; padding: 11px; font-weight: 600}
 .access-record {display: grid; grid-template-columns: 1fr 1fr; border-block: 1px solid #dedbe4; margin: 16px 0; padding: 12px 0}
 .access-record dd {margin: 4px 0 0; font-weight: 550}
-.recommendation {padding: 14px 16px; background: #efecf7; border-radius: 10px}
+.recommendation {padding: 15px 17px; background: linear-gradient(135deg, #f0ecf9, #e9e3f3); border: 1px solid #e1d9ee; border-radius: 11px; box-shadow: 0 7px 16px #5d467016}
+.timeline {position: relative; display: grid; gap: 13px; margin: 16px 0 18px; padding-left: 17px}
+.timeline::before {content: ''; position: absolute; top: 4px; bottom: 4px; left: 3px; width: 1px; background: #d8d1e3}
+.timeline-step {position: relative; display: flex; gap: 9px; align-items: start}
+.timeline-dot {position: absolute; left: -17px; top: 4px; width: 7px; height: 7px; border: 2px solid #9882bc; border-radius: 50%; background: #faf9fc}
+.timeline-step strong, .timeline-step small {display: block}
+.timeline-step strong {font-size: .78rem; font-weight: 600}
+.timeline-step small {margin-top: 3px; color: #817a89; font-size: .7rem}
+.static-decision {display: flex; align-items: center; gap: 8px; margin-top: 16px; color: #6f667b; font-size: .78rem}
+.decision-marker {width: 9px; height: 9px; border: 1.5px solid #a08bbd; border-radius: 50%}
 .ai-label {color: #574588; font-weight: 600}
 .recommendation strong {margin-top: 5px}
 .recommendation ul {padding-left: 18px; margin: 8px 0 0; line-height: 1.45; color: #484252}
@@ -103,10 +124,19 @@ h2 {font-size:clamp(2.65rem,4.4vw,4.5rem)}
 .review-result:empty, [hidden] {display: none}
 button:focus-visible {outline: 3px solid #8f71cd; outline-offset: 3px}
 .services {padding-block:80px}
+.why-us {padding-block:88px; border-top:1px solid var(--edge)}
+.why-us-intro {display:grid; grid-template-columns:1fr 1fr; align-items:end; gap:8%; margin-bottom:46px}
+.why-us-intro h2 {margin:0}
+.why-us-intro .section-copy {max-width:430px; margin:0; color:var(--muted); font-size:1.06rem; line-height:1.55}
+.why-us-grid {display:grid; grid-template-columns:repeat(3, 1fr); gap:4%}
+.why-us-grid article {border-top:1px solid var(--edge); padding-top:18px}
+.why-number {font:600 .72rem/1.4 var(--font-mono); color:var(--accent); letter-spacing:.08em}
+.why-us-grid h3 {margin:24px 0 12px; font-size:1.5rem}
+.why-us-grid p {max-width:31ch; margin:0; color:var(--muted); line-height:1.52}
 .service-grid,.contact .wrap {display:grid;grid-template-columns:1fr 1fr;gap:8%}
 .service-grid {margin-top:40px}
 article {border-top:1px solid var(--edge);padding-top:24px}
-h3 {font-size:clamp(1.55rem,2.3vw,2.2rem);letter-spacing:-.045em}
+h3 {font-size:clamp(1.55rem,2.3vw,2.2rem); letter-spacing:-.045em; text-wrap: balance}
 article p {max-width:500px;margin:15px 0 20px}
 .contact {background:#efedf6;padding:55px 0}
 .contact .wrap {align-items:center}
@@ -119,6 +149,10 @@ footer {padding-block:25px;font-size:.9rem}
  .hero-inner {grid-template-columns:1fr .8fr}
  .wrap {width:90%}
  .product-grid {gap:28px;grid-template-columns:1fr 1fr}
+ .why-us {padding-block:64px}
+ .why-us-intro {display:block; margin-bottom:34px}
+ .why-us-intro .section-copy {margin-top:18px}
+ .why-us-grid {grid-template-columns:1fr; gap:28px}
 }
 /* Keep motion on the controls that visitors can act on. */
 :is(.button, .contact-nav, .decision-button) {
@@ -162,6 +196,60 @@ footer {padding-block:25px;font-size:.9rem}
   }
 }
 
+/* Shared structure for focused pages */
+.page-hero {position: relative; overflow: hidden; padding: clamp(86px, 12vw, 160px) 0; background: radial-gradient(circle at 84% 35%, #e4daf6 0, #f1eff7 28%, var(--paper) 64%)}
+.page-hero::after {content: ''; position: absolute; width: 440px; height: 440px; right: -190px; bottom: -230px; border: 1px solid #d6cbe8; border-radius: 50%; box-shadow: 0 0 0 46px #e9e2f31c, 0 0 0 92px #e9e2f313; pointer-events: none}
+.page-hero.simple {min-height: 470px; display: grid; align-items: center}
+.page-hero-grid {display: grid; grid-template-columns: 1fr 1fr; gap: 8%; align-items: center; position: relative; z-index: 1}
+.narrow {max-width: 850px}
+.page-hero h1 {font-size: clamp(3.3rem, 6vw, 6rem)}
+.page-hero .lead {max-width: 540px; margin: 26px 0 30px}
+.page-band {position: relative; overflow: hidden; padding: clamp(72px, 10vw, 135px) 0; background: radial-gradient(circle at 95% 12%, #3a2f4e 0, #1b1922 45%); color: white}
+.page-band::after {content: ''; position: absolute; right: 8%; top: 20%; width: 210px; height: 210px; border: 1px solid #a38acb55; border-radius: 50%; box-shadow: 0 0 0 28px #a38acb13, 0 0 0 56px #a38acb0b; pointer-events: none}
+.page-band .section-copy {max-width: 600px; color: #c5c1cc}
+.page-content {padding-block: clamp(72px, 10vw, 135px)}
+.content-grid {display: grid; grid-template-columns: 1fr 1fr; gap: 10%; align-items: start}
+.page-content .content-grid > div:last-child {border-top: 1px solid var(--edge); padding-top: 22px}
+.content-grid p {color: var(--muted); font-size: 1.12rem; line-height: 1.6}
+.content-grid .kicker, .page-band .kicker {color: #a995cf}
+.page-cta {padding: 70px 0; background: linear-gradient(120deg, #efedf6, #e5e0f1)}
+.page-cta .wrap {display: flex; justify-content: space-between; align-items: center; gap: 30px}
+.service-detail {display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding-block: clamp(72px, 10vw, 135px)}
+.service-detail article {border: 1px solid var(--edge); border-radius: 22px; padding: 28px 30px 32px; background: linear-gradient(145deg, #fafafd, #f2f0f6); box-shadow: 0 18px 36px #2820310b}
+.service-detail article .kicker {display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; margin: 0; border-radius: 10px; background: #ded5ee; color: #544171}
+.service-detail article p:not(.kicker) {max-width: 480px; color: var(--muted); font-size: 1.1rem; line-height: 1.6}
+.service-detail article h2 {margin: 12px 0 22px}
+
+/* Distinct page identities */
+body:has(.service-detail) .page-hero {background: radial-gradient(circle at 82% 25%, #dcd2f1 0, #eeecf5 30%, #f7f8fa 68%)}
+body:has(.service-detail) .service-detail {position: relative}
+body:has(.service-detail) .service-detail::before {content: '01 / 02'; position: absolute; top: 29px; right: 0; color: #9186a1; font: 600 .7rem/1 var(--font-mono); letter-spacing: .08em}
+body:has(.service-detail) .service-detail article:first-child {background: linear-gradient(145deg, #f9f8fd, #ece8f6)}
+body:has(.service-detail) .service-detail article:nth-child(2) {background: linear-gradient(145deg, #f7faf8, #e8f1ea)}
+body:has(.service-detail) .service-detail article:nth-child(2) .kicker {background: #d8e8dc; color: #3e694f}
+body:has(#process) .page-hero {background: radial-gradient(circle at 86% 40%, #e9dff2 0, #f3f0f5 29%, #f7f8fa 68%)}
+body:has(#process) .page-hero.simple::before {content: 'SILICONSAAS / 2025'; position: absolute; right: 8%; bottom: 58px; color: #8c8290; font: 600 .7rem/1 var(--font-mono); letter-spacing: .08em}
+body:has(#process) .page-band {background: radial-gradient(circle at 92% 30%, #5a496c 0, #211d27 42%)}
+body:has(.contact-actions) .page-hero {background: linear-gradient(135deg, #eeebf5, #e2dced)}
+body:has(.contact-actions) .page-hero.simple::before {content: 'PROJECTS / QUOTED INDIVIDUALLY'; position: absolute; right: 8%; bottom: 58px; color: #756b81; font: 600 .7rem/1 var(--font-mono); letter-spacing: .08em}
+body:has(.contact-actions) .page-content .content-grid > div:last-child {border-top-color: #c8bfd4}
+
+@media (max-width: 700px) {
+  .page-hero {padding: 62px 0 56px}
+  .page-hero.simple {min-height: 0}
+  .page-hero-grid, .content-grid, .service-detail {grid-template-columns: 1fr; gap: 34px}
+  .page-hero h1 {font-size: clamp(2.8rem, 13vw, 4.5rem)}
+  .page-hero .hero-window {margin-top: 5px}
+  .page-band {padding: 62px 0}
+  .page-band::after {right: -90px; top: 15%; width: 170px; height: 170px}
+  .page-content {padding-block: 62px}
+  .page-cta .wrap {display: grid; gap: 22px}
+  .page-cta .button {width: 100%; text-align: center}
+  .service-detail {padding-block: 62px}
+  .service-detail article {padding: 23px 21px 27px; border-radius: 18px}
+  .service-detail article h2 {font-size: 2.5rem}
+}
+
 .scoping {padding-block: clamp(50px, 6vw, 86px); background: var(--paper)}
 .scope-layout {display: grid; grid-template-columns: 1fr 1fr; gap: 8%}
 .section-copy, .scope-list p, .audit-grid p {
@@ -178,9 +266,23 @@ footer {padding-block:25px;font-size:.9rem}
 .audit-grid {display: grid; grid-template-columns: repeat(3, 1fr); gap: 4%; margin-top: 32px}
 .audit-grid > div {padding-top: 16px; border-top: 1px solid var(--edge)}
 .audit-grid h3 {font-size: 1.42rem}
-.contact .kicker {font: 600 .875rem/1.4 ui-monospace, monospace; margin: 0 0 16px}
+.contact .kicker {font: 600 .75rem/1.45 var(--font-mono); margin: 0 0 16px}
 .contact .brief-prompt {font-size: 1rem; margin: 12px 0 20px}
-.quote-email {display: block; width: fit-content; margin-top: 12px; text-underline-offset: 4px}
+.contact-actions {display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); align-items: stretch; gap: 10px; margin-top: 4px}
+.contact-actions .button, .whatsapp-button {display: inline-flex; align-items: center; justify-content: center; min-height: 52px; min-width: 0; padding: 0 16px; border-radius: 12px; white-space: nowrap; font-size: .88rem; font-weight: 650; letter-spacing: -.015em; transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease, border-color 180ms ease}
+.contact-actions .button {background: #1c1c24; box-shadow: 0 5px 12px #2820321f}
+.whatsapp-button {border: 1px solid #c9c3d3; background: #f8f7fb; color: #3e694f}
+.whatsapp-button::before {content: ''; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: #3b9a62}
+.contact-actions .button:hover, .whatsapp-button:hover {transform: translateY(-2px); text-decoration: none}
+.contact-actions .button:hover {background: #302b39; box-shadow: 0 8px 18px #2820322b}
+.whatsapp-button:hover {border-color: #9eb8a5; background: #f1f7f2; box-shadow: 0 6px 15px #3d694d1c}
+.contact-actions .button:active, .whatsapp-button:active {transform: translateY(1px) scale(.98); box-shadow: none}
+.contact-actions .button:focus-visible, .whatsapp-button:focus-visible {outline: 3px solid #8e73cc; outline-offset: 3px}
+.contact-details {display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-top: 12px}
+.quote-email {display: inline-flex; align-items: center; min-height: 32px; width: fit-content; color: #46414e; text-underline-offset: 4px}
+.whatsapp-link {display: inline-flex; align-items: center; min-height: 32px; color: #3e694f; font-weight: 600; text-underline-offset: 4px}
+.company-meta {font-size: .82rem !important; color: #77717f !important; margin-top: 16px !important}
+.footer-meta {margin: 7px 0 0; color: #77717f; font-size: .76rem}
 .mobile-process, .mobile-intro, .menu-toggle {display: none}
 .scope-list summary {list-style: none}
 .scope-list summary::-webkit-details-marker {display: none}
@@ -191,6 +293,10 @@ footer {padding-block:25px;font-size:.9rem}
   header {position: sticky; top: 0; z-index: 4; background: #f7f8faf7}
   [id] {scroll-margin-top: 75px}
   .nav {min-height: 60px; flex-wrap: wrap}
+  .page-menu-toggle {display: inline-flex; margin-left: auto; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--edge); border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer}
+  header .nav > nav:not(#site-nav) {display: none; flex: 0 0 100%; width: 100%; padding: 8px 0 10px; flex-direction: column; gap: 0; border-top: 1px solid var(--edge)}
+  header .nav > nav:not(#site-nav).is-open {display: flex}
+  header .nav > nav:not(#site-nav) a {min-height: 44px; padding: 9px 2px; border-bottom: 1px solid var(--edge)}
   .brand {min-height: 44px; font-size: 1.28rem}
   .menu-toggle:not([hidden]) {
     display: inline-flex; align-items: center; gap: 9px;
@@ -228,6 +334,7 @@ footer {padding-block:25px;font-size:.9rem}
     font-size: 1.03rem;
     line-height: 1.5;
   }
+  .hero-note {justify-content: center; margin: -5px 0 18px; font-size: .76rem}
   .actions {gap: 6px 18px}
   .sculpture {
     width: min(112%, 480px);
@@ -275,6 +382,147 @@ footer {padding-block:25px;font-size:.9rem}
   .audit-grid {margin-top: 24px}
   .contact {padding: 36px 0}
   .contact .button {display: block; text-align: center}
-  .quote-email {margin: 4px auto 0; display: flex}
+  .contact-actions {grid-template-columns: 1fr; margin-top: 5px}
+  .contact-actions .button, .whatsapp-button {width: 100%; min-height: 50px}
+  .contact-details {justify-content: center; gap: 5px 14px; margin-top: 10px}
+  .quote-email, .whatsapp-link {min-height: 36px !important; align-items: center}
+  .company-meta {text-align: center; margin: 7px 0 0 !important}
   footer {padding-block: 12px}
+}
+
+@media (max-width: 430px) {
+  .hero-inner {padding-top: 31px}
+  h1 {font-size: clamp(2.55rem, 13.3vw, 3.7rem)}
+  .intro .lead {font-size: .98rem; max-width: 31ch; margin: 15px auto 14px}
+  .hero-note {margin-bottom: 15px}
+  .actions {display: grid; width: 100%; gap: 4px; justify-items: center}
+  .actions .button {width: 100%; justify-content: center}
+  .actions .under {min-height: 36px}
+  .hero-window {margin-top: 21px}
+  .window-top {font-size: .76rem}
+  .window-brand {font-size: .92rem}
+  .window-state {font-size: .7rem}
+  .window-title h2 {font-size: 1.5rem}
+  .window-title p {font-size: .76rem}
+  .window-title .review-status {max-width: 8.5ch; text-align: center; line-height: 1.2}
+  .window-split {gap: 12px}
+  .window-label {font-size: .6rem}
+  .window-value {font-size: .86rem}
+  .window-callout strong {font-size: .93rem}
+  .window-callout p {font-size: .78rem}
+  .window-foot {font-size: .58rem}
+  .window-foot > span:last-child {display: none}
+  .product {padding-top: 18px}
+  .product-bar {padding-bottom: 12px}
+  .product-name {font-size: 1.25rem}
+  .status {font-size: .7rem; max-width: 15ch}
+}
+
+/* Quiet, product-led motion */
+@keyframes hero-copy-in {
+  from {opacity: 0; transform: translateY(12px)}
+  to {opacity: 1; transform: translateY(0)}
+}
+@keyframes hero-window-in {
+  from {opacity: 0; transform: translateY(18px) rotate(1.5deg) scale(.985)}
+  to {opacity: 1; transform: translateY(5px) rotate(1.5deg) scale(1)}
+}
+@keyframes hero-window-in-mobile {
+  from {opacity: 0; transform: translateY(18px) scale(.985)}
+  to {opacity: 1; transform: translateY(0) scale(1)}
+}
+.product-hero .intro > * {animation: hero-copy-in 700ms cubic-bezier(.2,.7,.2,1) both}
+.product-hero .intro > *:nth-child(2) {animation-delay: 80ms}
+.product-hero .intro > *:nth-child(3) {animation-delay: 150ms}
+.product-hero .intro > *:nth-child(4) {animation-delay: 210ms}
+.product-hero .intro > *:nth-child(5) {animation-delay: 270ms}
+.product-hero .hero-window {animation: hero-window-in 900ms 150ms cubic-bezier(.2,.7,.2,1) both}
+.reveal {opacity: 0; transform: translateY(18px); transition: opacity 650ms cubic-bezier(.2,.7,.2,1) var(--reveal-delay, 0ms), transform 650ms cubic-bezier(.2,.7,.2,1) var(--reveal-delay, 0ms)}
+.reveal.is-visible {opacity: 1; transform: translateY(0)}
+.review-status {transition: color 220ms ease, background-color 220ms ease}
+.review-result:not(:empty) {animation: result-in 280ms cubic-bezier(.2,.8,.2,1) both}
+@keyframes result-in {
+  from {opacity: 0; transform: translateY(-5px)}
+  to {opacity: 1; transform: translateY(0)}
+}
+@media (max-width: 700px) {
+  .product-hero .hero-window {animation-name: hero-window-in-mobile}
+}
+@media (prefers-reduced-motion: reduce) {
+  .product-hero .intro > *, .product-hero .hero-window, .reveal, .review-result:not(:empty) {animation: none; transition: none}
+  .reveal {opacity: 1; transform: none}
+}
+
+.review-heading {flex-wrap: wrap}
+.review-result:not(:empty) {
+  padding: 14px 16px;
+  border-radius: 10px;
+  color: #383144;
+  background: #efecf7;
+}
+
+/* Vespera-first art direction */
+.product-hero {
+  background: radial-gradient(circle at 86% 42%, #e6def8 0, #f2f1f7 30%, var(--paper) 62%);
+}
+.hero-window, .product-window {
+  border: 1px solid #d0cbdc;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #fbfbfd;
+  box-shadow: 0 25px 60px #3b2a5a1c, 0 2px 6px #21182d12;
+}
+.hero-window {width: min(100%, 555px); margin-left: auto; transform: translateY(5px) rotate(1.5deg);}
+.app-shell {display: grid; grid-template-columns: 112px 1fr; min-height: 360px}
+.app-rail {display: flex; flex-direction: column; gap: 5px; padding: 17px 10px; background: #f1eff6; border-right: 1px solid #e1dee8}
+.rail-avatar {display: grid; place-items: center; width: 28px; height: 28px; margin: 0 0 13px 5px; border-radius: 8px; background: #3c344a; color: white; font: 600 .62rem/1 var(--font-mono)}
+.rail-item {display: flex; align-items: center; justify-content: space-between; gap: 4px; padding: 8px 6px; border-radius: 6px; color: #777080; font-size: .68rem}
+.rail-item.active {background: #dfd8ee; color: #4f3d6e; font-weight: 650}
+.rail-item b {font: 600 .6rem/1 var(--font-mono); color: #816aa6}
+.window-top {display: flex; justify-content: space-between; align-items: center; padding: 15px 18px; background: #2d2938; color: #f7f4fc; font-size: .82rem; letter-spacing: .01em}
+.window-brand {display: inline-flex; gap: 8px; align-items: center; font-size: 1rem; font-weight: 650; letter-spacing: -.04em}
+.window-brand .vmark {width: 16px; height: 17px}
+.window-state {color: #bdb2cf}
+.window-body {padding: 22px 24px 18px}
+.window-crumb, .window-label, .window-eyebrow, .window-foot {font: 600 .68rem/1.4 var(--font-mono); letter-spacing: .05em; text-transform: uppercase}
+.window-crumb {color: #787181; text-transform: none; letter-spacing: 0}
+.window-crumb span {margin: 0 5px; color: #b5afbd}
+.window-title {display: flex; justify-content: space-between; align-items: end; gap: 15px; margin: 22px 0 20px}
+.window-eyebrow {color: #7b6d9f; font-size: .68rem}
+.window-title h2 {font-size: clamp(1.7rem, 3vw, 2.6rem); margin: 5px 0 2px}
+.window-title p {margin: 0; color: #6c6874; font-size: .9rem}
+.window-title .review-status {white-space: nowrap; margin-bottom: 4px}
+.window-split {display: grid; grid-template-columns: 1fr 1fr; border-block: 1px solid #e1dee8; padding: 14px 0; gap: 20px}
+.window-label {display: block; color: #85808e; font-size: .66rem}
+.window-value {display: block; margin-top: 5px; font-size: 1rem; color: #2e2a36}
+.window-callout {padding: 15px 17px; margin-top: 16px; border-left: 3px solid #9a7bc8; border-radius: 0 10px 10px 0; background: #f0ecf8}
+.window-callout .ai-label {display: block; font-size: .72rem}
+.window-callout strong {display: block; margin-top: 5px; font-size: 1rem}
+.window-callout p {margin: 5px 0 0; color: #575160; font-size: .88rem; line-height: 1.45}
+.window-foot {display: flex; justify-content: space-between; gap: 12px; margin-top: 17px; color: #88818e; font-size: .65rem}
+.window-foot > span:first-child {color: #5a506a}
+.signal-dot {display: inline-block; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%; background: #8470aa; vertical-align: 1px}
+@media (prefers-reduced-motion: reduce) {body {animation:none}}
+
+@media (max-width: 700px) {
+  .product-hero {background: radial-gradient(circle at 84% 68%, #e1d9f6 0, #f2f1f7 35%, var(--paper) 72%)}
+  .hero-window {width: 100%; margin: 25px 0 0; transform: rotate(0); border-radius: 15px}
+  .app-shell {display: block; min-height: 0}
+  .app-rail {display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; padding: 9px 12px; border-right: 0; border-bottom: 1px solid #e1dee8}
+  .rail-avatar {margin: 0; width: 24px; height: 24px}
+  .rail-item {display: none}
+  .rail-item.active {display: flex; padding: 6px 8px; font-size: .65rem}
+  .rail-item.active::after {content: 'Workspace review'; margin-left: 6px; color: #887e96; font-weight: 450}
+  .window-top {padding: 12px 14px}
+  .window-body {padding: 15px 14px 14px}
+  .window-crumb {font-size: .68rem}
+  .window-title {margin: 15px 0 14px; align-items: start}
+  .window-title h2 {font-size: 1.7rem}
+  .window-title p {font-size: .82rem}
+  .window-title .review-status {font-size: .72rem; padding: 4px 8px}
+  .window-split {padding: 11px 0}
+  .window-value {font-size: .92rem}
+  .window-callout {padding: 12px 13px; margin-top: 13px}
+  .window-callout p {font-size: .84rem}
+  .window-foot {margin-top: 13px}
 }

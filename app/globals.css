@@ -1,0 +1,40 @@
+@import "../dist/styles.css";
+
+.case-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; padding-block:88px; }
+.case-card { min-height:330px; padding:28px; border:1px solid var(--edge); border-radius:18px; background:linear-gradient(145deg,#fff,#f2f1f7); box-shadow:0 16px 35px #3124480c; display:flex; flex-direction:column; align-items:flex-start; }
+.case-card h2 { font-size:clamp(2rem,3vw,3rem); margin:14px 0 12px; }
+.case-card p:not(.kicker) { color:var(--muted); line-height:1.55; max-width:30ch; }
+.case-card .under { margin-top:auto; }
+.case-story { padding-block:96px; }
+.case-meta { display:grid; grid-template-columns:repeat(3,1fr); border-block:1px solid var(--edge); padding-block:15px; color:var(--muted); font:600 .72rem/1.4 var(--font-mono); text-transform:uppercase; letter-spacing:.06em; }
+.case-columns { display:grid; grid-template-columns:1fr 1fr; gap:8%; padding-top:58px; }
+.case-columns h2 { font-size:clamp(2.8rem,5vw,5.2rem); }
+.case-columns p { max-width:480px; color:var(--muted); font-size:1.08rem; line-height:1.6; }
+.case-highlight { padding-block:92px; background:linear-gradient(135deg,#201b2a,#4d3b68); color:#fff; }
+.case-highlight .kicker { color:#cfc0eb; }
+.case-highlight h2 { margin:0 0 34px; }
+.story-timeline { padding-block:80px 110px; }
+.story-timeline article { display:grid; grid-template-columns:150px 1fr; gap:7%; padding-block:34px; border-top:1px solid var(--edge); }
+.story-timeline article > span { color:var(--accent); font:600 .78rem/1.4 var(--font-mono); letter-spacing:.08em; }
+.story-timeline h2 { font-size:clamp(2rem,3.5vw,3.6rem); margin-bottom:12px; }
+.story-timeline p { max-width:540px; color:var(--muted); font-size:1.08rem; line-height:1.58; }
+.site-footer { justify-content:space-between; gap:28px; padding-block:30px; border-top:1px solid var(--edge); }
+.site-footer nav { gap:20px; font-size:.88rem; }
+@media(max-width:780px) {
+  .case-grid { grid-template-columns:1fr; padding-block:55px; }
+  .case-card { min-height:260px; }
+  .case-columns { grid-template-columns:1fr; gap:28px; padding-top:38px; }
+  .case-story { padding-block:62px 74px; }
+  .story-timeline { padding-block:50px 75px; }
+  .story-timeline article { grid-template-columns:1fr; gap:14px; }
+  .site-footer { align-items:flex-start; flex-direction:column; }
+  .site-footer nav { flex-wrap:wrap; }
+}
+
+/* Next.js route navigation uses the same visual system as the validated static build. */
+header .nav > nav:not(#site-nav) { display: flex; }
+@media (max-width: 700px) {
+  header .nav > nav#site-nav { display: none; flex: 0 0 100%; width: 100%; flex-direction: column; gap: 0; padding: 8px 0 10px; border-top: 1px solid var(--edge); }
+  header .nav > nav#site-nav.is-open { display: flex; }
+  header .nav > nav#site-nav a { min-height: 44px; padding: 9px 2px; border-bottom: 1px solid var(--edge); }
+}

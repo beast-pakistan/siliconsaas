@@ -19,7 +19,12 @@ function syncLayout() {
 menuButton.addEventListener('click', () => setMenu(navigation.hidden));
 
 navigation.addEventListener('click', (event) => {
-  if (phoneLayout.matches && event.target.closest('a')) setMenu(false);
+  const link = event.target.closest('a');
+  if (!phoneLayout.matches || !link) return;
+  setMenu(false);
+  if (link.hash) {
+    document.getElementById(link.hash.slice(1))?.focus({ preventScroll: true });
+  }
 });
 
 document.addEventListener('keydown', (event) => {
