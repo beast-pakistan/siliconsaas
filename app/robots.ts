@@ -1,5 +1,7 @@
-import type { MetadataRoute } from "next";
-
-export default function robots(): MetadataRoute.Robots {
-  return { rules: { userAgent: "*", allow: "/" }, sitemap: "https://siliconsaas.com/sitemap.xml" };
+import { base } from "../lib/seo";
+export default function robots() {
+  return {
+    rules: { userAgent: "*", allow: "/", disallow: "/api/" },
+    sitemap: base + "/sitemap.xml",
+  };
 }

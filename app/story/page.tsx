@@ -1,3 +1,58 @@
-import type { Metadata } from "next";
-export const metadata: Metadata = { title: "Founding story — SiliconSaaS", description: "The founding story of SiliconSaaS and Moeed Mirza." };
-export default function StoryPage(){return <main><section className="page-hero simple"><div className="wrap narrow"><p className="kicker">Founding story</p><h1>Build software<br/>that earns its place.</h1><p className="lead">SiliconSaaS was founded by Moeed Mirza in 2025 to make dependable software around the problems teams actually face.</p></div></section><section className="story-timeline wrap"><article><span>2025</span><div><h2>A practical beginning.</h2><p>SiliconSaaS started with a belief that software should remove uncertainty, not add another layer of it.</p></div></article><article><span>01</span><div><h2>Our own products.</h2><p>We build and market products we believe should exist. Vespera is the first: a clearer way for agencies to review access after delivery.</p></div></article><article><span>02</span><div><h2>Client-owned systems.</h2><p>We also build software for clients. The work is theirs, shaped around their workflow and handed over with clear ownership.</p></div></article></section></main>}
+import { Hero, CTA, Directory } from "../../components/Shared";
+import { studio } from "../../lib/site";
+import { meta } from "../../lib/seo";
+export const metadata = meta(
+  "/story",
+  "The founding story",
+  "Why Moeed Mirza founded SiliconSaaS in 2025 and how the studio’s own products relate to its client work.",
+);
+export default function Page() {
+  return (
+    <>
+      <Hero
+        label="Founding story"
+        title="Who looks after the work once it’s delivered?"
+        lead={
+          studio.founder +
+          " founded SiliconSaaS in " +
+          studio.founded +
+          " around a simple idea. A good piece of software should leave its owner with fewer unanswered questions."
+        }
+      />
+      <section className="story-timeline wrap">
+        {[
+          [
+            String(studio.founded),
+            "A product studio",
+            "SiliconSaaS brings two kinds of work together. We build products we operate ourselves and develop systems that clients take over.",
+          ],
+          [
+            "01",
+            "The question behind Vespera",
+            "When a project ends, agencies can lose track of the accounts they opened along the way. Our flagship product is in development to help administrators decide what should stay open.",
+          ],
+          [
+            "02",
+            "The client’s side of handover",
+            "For a custom application, the same concern takes a different form. Can someone else deploy it, restore it and tell which accounts they control? That’s why we define ownership at the start.",
+          ],
+        ].map(([year, title, copy]) => (
+          <article key={year}>
+            <span>{year}</span>
+            <div>
+              <h2>{title}</h2>
+              <p>{copy}</p>
+            </div>
+          </article>
+        ))}
+        <Directory
+          links={[
+            ["Meet the studio", "/about"],
+            ["See the Vespera case study", "/work/vespera"],
+          ]}
+        />
+      </section>
+      <CTA />
+    </>
+  );
+}

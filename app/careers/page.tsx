@@ -1,4 +1,39 @@
-import Link from "next/link";
-import type { Metadata } from "next";
-export const metadata: Metadata = { title: "Careers — SiliconSaaS", description: "Work with SiliconSaaS on thoughtful software products and systems." };
-export default function CareersPage(){return <main><section className="page-hero simple"><div className="wrap narrow"><p className="kicker">Careers</p><h1>Make difficult work<br/>feel simpler.</h1><p className="lead">We are building a small, thoughtful software company around useful products and dependable client work.</p></div></section><section className="page-content wrap"><div className="content-grid"><div><p className="kicker">How we work</p><h2>Small team.<br/>High trust.</h2></div><div><p>We value clear thinking, careful craft, direct communication, and the willingness to look closely at a problem before reaching for a solution.</p><p>There are no open roles listed today. If the work feels like your kind of problem, send a note with what you do and what you would like to build.</p><Link className="button" href="mailto:project@siliconsaas.com?subject=Working%20with%20SiliconSaaS">Introduce yourself</Link></div></div></section></main>}
+import { Hero, Split, Actions } from "../../components/Shared";
+import { meta } from "../../lib/seo";
+import { studio } from "../../lib/site";
+export const metadata = meta(
+  "/careers",
+  "Careers and general applications",
+  "Read about working principles at SiliconSaaS, current openings and how to introduce yourself privately.",
+);
+export default function Page() {
+  return (
+    <>
+      <Hero
+        label="Careers"
+        title="Care about the details of everyday work."
+        lead="We value clear writing, small testable changes and the patience to understand a workflow before building around it."
+      />
+      <Split label="Current openings" title="No open positions.">
+        <p>
+          We welcome general introductions. Share a public example of your work,
+          a decision you made and what you’d like to build next.
+        </p>
+        <p>
+          We use your email and links to consider your introduction. Leave out
+          identity documents, private repositories and client material. You can
+          request deletion by email.
+        </p>
+        <Actions
+          items={[
+            [
+              "Introduce yourself",
+              "mailto:" + studio.email + "?subject=General%20application",
+            ],
+            ["Candidate privacy", "/privacy"],
+          ]}
+        />
+      </Split>
+    </>
+  );
+}
