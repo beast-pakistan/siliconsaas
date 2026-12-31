@@ -218,14 +218,20 @@ try {
     await has("Review Alex");
     await click("Reset demo");
     await has("Review Jamie");
-    for (const path of ["/", "/vespera"]) {
-      await visit(path);
-      await page.locator(".review summary").click();
-      await has("Uploaded final logo files");
-      await click("Keep access");
-      await click("Confirm decision");
-      await has("Simulation complete");
-    }
+    await visit("/");
+    const flagship = page.locator("#vespera");
+    const screenshot = flagship.locator(".vespera-preview img");
+    await screenshot.scrollIntoViewIfNeeded();
+    await screenshot.evaluate((img) => img.decode());
+    assert.equal(await screenshot.getAttribute("src"), "/images/vespera-access-record.webp");
+    assert.equal(await flagship.locator(".review").count(), 0);
+    assert.equal(await flagship.getByText("Try demo", { exact: true }).getAttribute("href"), "/vespera/demo");
+    await visit("/vespera");
+    await page.locator(".review summary").click();
+    await has("Uploaded final logo files");
+    await click("Keep access");
+    await click("Confirm decision");
+    await has("Simulation complete");
     await visit("/work/client-platform");
     await page.getByLabel("Check mobile layout", { exact: true }).check();
     await has("2 of 3");

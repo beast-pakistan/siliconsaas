@@ -85,9 +85,9 @@ export function Feature({ home = false }: { home?: boolean }) {
                 : "Make the call on Jamie’s access."}
             </h2>
             <p className="section-copy">
-              Studio North has delivered the Meridian brand kit. Check the
-              evidence, read the sample recommendation and decide whether Jamie
-              still needs to edit files. Only the demo changes.
+              {home
+                ? "Marta’s Slack access was due to end on December 17. The activity history shows the removal failed. Vespera brings those records together so your team knows what to check in Slack."
+                : "Studio North has delivered the Meridian brand kit. Check the evidence, read the sample recommendation and decide whether Jamie still needs to edit files. Only the demo changes."}
             </p>
             <Actions
               items={
@@ -103,9 +103,27 @@ export function Feature({ home = false }: { home?: boolean }) {
               }
             />
           </div>
-          <Suspense fallback={null}>
-            <Review />
-          </Suspense>
+          {home ? (
+            <figure className="vespera-preview">
+              <a href="/images/vespera-access-record.webp" aria-label="View the full-size Vespera access record">
+                <Image
+                  src="/images/vespera-access-record.webp"
+                  width={1440}
+                  height={810}
+                  alt="Vespera shows Marta Jansen’s Slack access marked for review and a failed removal in her activity history."
+                  unoptimized
+                />
+              </a>
+              <figcaption>
+                <span>Example access record</span>
+                <a href="/images/vespera-access-record.webp">View full size</a>
+              </figcaption>
+            </figure>
+          ) : (
+            <Suspense fallback={null}>
+              <Review />
+            </Suspense>
+          )}
         </div>
       </div>
     </section>
