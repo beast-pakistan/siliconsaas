@@ -34,6 +34,7 @@ export default function Page() {
       <Split title="For product teams">
         <Directory
           links={[
+            ["Reduce Codex token usage", "/blog/reduce-codex-token-usage"],
             ["Calculate AI costs per customer", "/blog/ai-cost-per-customer"],
             ["Reduce token usage", "/blog/reduce-token-usage"],
             ["Software handover", "/blog/software-handover"],

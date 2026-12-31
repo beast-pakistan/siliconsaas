@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Review } from "./Review";
 import { Actions, Status } from "./Shared";
 import { product } from "../lib/site";
@@ -42,58 +43,22 @@ export function StudioHero({ vespera = false }: { vespera?: boolean }) {
             }
           />
         </div>
-        <Link
-          prefetch={false}
-          href={product.demo}
-          className="product-window hero-window"
-          aria-label="Try the Vespera demo with Jamie Lee"
-        >
-          <div className="window-top">
-            <span className="window-brand">
-              <span className="vmark" aria-hidden />
-              Vespera
-            </span>
-            <span className="window-state">Access review · Demo</span>
-          </div>
-          <div className="window-body">
-            <div className="window-crumb">
-              Meridian workspace <span>/</span> Access review
-            </div>
-            <div className="window-title">
-              <div>
-                <span className="window-eyebrow">Review 04</span>
-                <h2>Jamie Lee</h2>
-                <p>Brand design contractor</p>
-              </div>
-              <span className="review-status">Decision needed</span>
-            </div>
-            <div className="window-split">
-              <div>
-                <span className="window-label">Current access</span>
-                <strong className="window-value">Editor</strong>
-              </div>
-              <div>
-                <span className="window-label">Last activity</span>
-                <strong className="window-value">12 days ago</strong>
-              </div>
-            </div>
-            <div className="window-callout">
-              <span className="ai-label">AI recommendation</span>
-              <strong>Review editor access</strong>
-              <p>
-                The Meridian project is complete. Jamie still has access to the
-                workspace.
-              </p>
-            </div>
-            <div className="window-foot">
-              <span>
-                <span className="signal-dot" />
-                Evidence ready
-              </span>
-              <span>Try demo ↗</span>
-            </div>
-          </div>
-        </Link>
+        <figure className="vespera-preview">
+          <a href="/images/vespera-overview.webp" aria-label="View the full-size Vespera dashboard">
+            <Image
+              src="/images/vespera-overview.webp"
+              width={1440}
+              height={810}
+              alt="Vespera dashboard showing recorded access by person, tool, status and deadline in an example workspace"
+              preload
+              unoptimized
+            />
+          </a>
+          <figcaption>
+            <span>Vespera · Example workspace</span>
+            <Link prefetch={false} href={product.demo}>Try demo</Link>
+          </figcaption>
+        </figure>
       </div>
     </section>
   );

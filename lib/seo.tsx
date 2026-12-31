@@ -30,19 +30,17 @@ export function meta(
   name: string,
   description: string,
   date?: string,
+  cover?: { src: string; alt: string },
 ): Metadata {
   const title = name + " — " + studio.name;
   const images = [
     {
-      url:
-        base +
-        "/social/" +
-        (path.startsWith("/vespera") ? "vespera" : "studio"),
+      url: base + (cover?.src ?? (path.startsWith("/vespera") ? "/social/vespera" : "/social/studio")),
       width: 1200,
       height: 630,
-      alt: path.startsWith("/vespera")
+      alt: cover?.alt ?? (path.startsWith("/vespera")
         ? "Vespera by SiliconSaaS"
-        : "SiliconSaaS software product studio",
+        : "SiliconSaaS software product studio"),
     },
   ];
   return {
