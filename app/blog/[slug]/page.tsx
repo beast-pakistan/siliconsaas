@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import Image from "next/image";
 import { articles, readingTime } from "../../../lib/articles";
 import { meta, Schema, base, organization } from "../../../lib/seo";
 import { Hero, Crumbs, Directory, Actions } from "../../../components/Shared";
@@ -12,7 +13,7 @@ async function getArticle({ params }: Props) {
 }
 export async function generateMetadata(props: Props) {
   const a = await getArticle(props);
-  return meta("/blog/" + a.slug, a.title, a.lead, a.published);
+  return meta("/blog/" + a.slug, a.title, a.lead, a.published, a.cover);
 }
 export default async function Page(props: Props) {
   const a = await getArticle(props),
@@ -29,7 +30,7 @@ export default async function Page(props: Props) {
             author: { "@id": organization["@id"] },
             publisher: { "@id": organization["@id"] },
             mainEntityOfPage: base + path,
-            image: base + "/social/studio",
+            image: base + (a.cover?.src ?? "/social/studio"),
           },
         ]}
       />
@@ -45,7 +46,7 @@ export default async function Page(props: Props) {
           {readingTime(a)}
         </p>
       </Hero>
-      <div className="wrap reading block">
+      <div className={"wrap reading block" + (a.cover ? " illustrated" : "")}>
         <aside>
           <p className="kicker">Table of contents</p>
           <Directory
@@ -54,17 +55,52 @@ export default async function Page(props: Props) {
         </aside>
         <div className="prose">
           <article>
-            {a.sections.map(([title, body], i) => (
+            {a.sections.map(([title, body, extra], i) => (
               <section key={title} id={"section-" + i}>
                 <h2>{title}</h2>
+                {extra?.figure && (
+                  <figure className={"article-figure " + extra.figure.side}>
+                    <Image
+                      src={extra.figure.src}
+                      alt={extra.figure.alt}
+                      width={1080}
+                      height={1080}
+                      unoptimized
+                    />
+                    <figcaption>
+                      <a
+                        href={extra.figure.src}
+                        aria-label={"Download PNG — " + extra.figure.label}
+                        download={a.slug + "-" + extra.figure.src.split("/").pop()}
+                      >
+                        Download PNG
+                      </a>
+                    </figcaption>
+                  </figure>
+                )}
                 {body.split("\n\n").map((p) => (
                   <p key={p}>{p}</p>
                 ))}
+                {extra?.prompt && <blockquote className="article-prompt">{extra.prompt}</blockquote>}
+                {extra?.sources && (
+                  <div className="article-links">
+                    {extra.sources.map(([text, href]) => (
+                      <a key={href} href={href}>{text}</a>
+                    ))}
+                  </div>
+                )}
               </section>
             ))}
             <Actions
               items={a.secondaryAction ? [a.action, a.secondaryAction] : [a.action]}
             />
+            {a.cover && (
+              <div className="article-links">
+                <a href={a.cover.src} download={a.slug + ".png"}>
+                  Download the social cover (1200 × 630 PNG)
+                </a>
+              </div>
+            )}
           </article>
           <section className="block">
             <h2>Related articles</h2>

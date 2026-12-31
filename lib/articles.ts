@@ -1,15 +1,105 @@
 import type { Pair } from "./site";
+type SectionExtras = {
+  figure?: { src: string; alt: string; side: "left" | "right"; label: string };
+  sources?: Pair[];
+  prompt?: string;
+};
 export type Article = {
   slug: string;
   title: string;
   category: string;
   published: string;
   lead: string;
-  sections: Pair[];
+  sections: [string, string, SectionExtras?][];
+  cover?: { src: string; alt: string };
   action: Pair;
   secondaryAction?: Pair;
 };
 export const articles: Article[] = [
+  {
+    slug: "reduce-codex-token-usage",
+    title: "Why Codex Uses So Many Tokens and How to Reduce Usage",
+    category: "AI engineering",
+    published: "2026-12-31",
+    lead: "Reduce Codex token usage with a focused prompt, smaller test logs and the right CLI commands. Learn when to use /compact and when to start a new chat.",
+    cover: {
+      src: "/social/codex/cover.png",
+      alt: "How to reduce Codex token usage — a SiliconSaaS debugging guide",
+    },
+    sections: [
+      [
+        "Why does Codex use so many tokens?",
+        "“Fix the failing test” takes four words to type. To act on it, Codex may need to find the test, read the code it exercises, run a command, inspect the failure and try a patch. Each step can add text for the model to process or generate.\n\nTokens are the pieces of text a model works with. A long error log can add thousands of input tokens. Reasoning can also consume tokens even when the final reply is one sentence. Model choice and caching affect usage, so counting words in the reply won’t tell you what the whole task cost.\n\nStart by naming the failing test and the result you expected. That gives Codex a place to begin and a way to tell when the fix works.",
+        {
+          figure: {
+            src: "/social/codex/context.png",
+            alt: "Codex can read your request, project instructions, relevant files and command results while solving one task.",
+            side: "right",
+            label: "What Codex reads",
+          },
+          sources: [
+            ["Codex usage and limits", "https://learn.chatgpt.com/docs/pricing"],
+            ["How OpenAI counts tokens", "https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens"],
+          ],
+        },
+      ],
+      [
+        "How to check Codex token usage",
+        "In the interactive Codex CLI, run /status. Check the active model, how much context the chat is using and any rate limits shown. If you signed in with ChatGPT, check your plan’s usage dashboard for remaining capacity and reset times.\n\nThe context window is the amount of information the model can work with at once. Your plan allowance tracks usage across work. A half-full context window doesn’t mean you’ve spent half your allowance. If you use an API key, check the API usage dashboard for that project before drawing conclusions about cost.",
+        {
+          sources: [
+            ["Codex usage dashboard", "https://chatgpt.com/codex/settings/usage"],
+            ["API usage dashboard", "https://platform.openai.com/usage"],
+          ],
+        },
+      ],
+      [
+        "Give Codex a starting point and a finish line",
+        "Suppose the checkout total is wrong after a customer removes a coupon. “Fix checkout” leaves several possibilities open, from payment processing to the order summary. If you already know how to reproduce the bug, include that evidence. Here’s a prompt you can adapt.",
+        {
+          prompt: "In CartSummary, removing the SAVE10 coupon leaves the discounted total on screen. Start with CartSummary.test.tsx and the total calculation. Add a regression test where a $50 cart drops to $45 and returns to $50 after removal. Keep the payment flow unchanged. Run the relevant tests and report the result and any remaining failures.",
+          sources: [["OpenAI’s prompting best practices", "https://learn.chatgpt.com/guides/best-practices"]],
+        },
+      ],
+      [
+        "Trim the test output without losing the error",
+        "For the coupon bug, the useful clue might be a single assertion — expected $50, received $45. Include the failing test name, the command you ran, the first useful error and the nearby lines that explain it. Remove customer details and secrets before sharing logs.\n\nAsk Codex to run the failing test first and inspect more output if the cause is unclear. Once the fix works, run the wider checks your project requires. You can keep the full log available locally and ask for a summary of failures. This saves the chat from filling up with hundreds of passing tests.",
+        {
+          sources: [["OpenAI’s guidance on tool output and verification", "https://developers.openai.com/cookbook/examples/codex/prompting/readme"]],
+        },
+      ],
+      [
+        "When to use /compact or /new",
+        "If you’re still working on the coupon bug and the chat has grown long, use /compact in the Codex CLI. It summarizes earlier turns to free up context. Check that the summary kept the expected total and the requirement to leave payments alone. Compaction doesn’t restore plan usage you’ve already spent.\n\nIf you’ve finished checkout and want to update the blog, use /new to start a separate chat. Keeping the existing chat makes sense when your next question depends on the investigation you just finished.",
+        {
+          figure: {
+            src: "/social/codex/commands.png",
+            alt: "Codex CLI quick reference. Use /status to inspect usage, /compact to summarize the current chat and /new to start a separate chat.",
+            side: "left",
+            label: "Codex CLI quick reference",
+          },
+          sources: [["OpenAI’s Codex CLI command reference", "https://learn.chatgpt.com/docs/developer-commands?surface=cli"]],
+        },
+      ],
+      [
+        "Check what loads before you type",
+        "If even a fresh chat feels expensive, look at your project instructions. Keep the commands, constraints and conventions that apply across the repository in the root AGENTS.md. Move guidance that only applies to one package into that directory’s AGENTS.md. Start a session in that directory to check which instructions apply.\n\nReview the tools connected through Model Context Protocol (MCP), too. Disable unused servers for the task if you control the configuration. Keep the tools you need to reproduce and verify the problem.",
+        {
+          sources: [["How Codex discovers AGENTS.md files", "https://learn.chatgpt.com/docs/agent-configuration/agents-md"]],
+        },
+      ],
+      [
+        "Measure the cost of a working fix",
+        "Compare two runs from the same starting code in separate clean workspaces. Keep the model, reasoning effort and tests the same. Try the broad request in one and the focused prompt in the other. Record the usage shown, extra turns, test results and any unrelated edits. Repeat on a few typical bugs before making a team rule.\n\nA shorter run that leaves the coupon bug in place still needs another attempt. Count those retries. For routine edits, you can also test a smaller available model as a separate experiment and keep the same acceptance checks.",
+      ],
+      [
+        "Where SiliconSaaS can help",
+        "If your own AI feature has the same problem, start with one customer action. For example, a support tool might send an entire ticket history every time it chooses a routing label. One click can also trigger several paid retries.\n\nSiliconSaaS traces those calls, measures cost per successful result and tests a smaller request against the original on representative examples. We check which tickets get misrouted before recommending a change. Bring a redacted example and the outcome you need. Keep API keys and customer data out of the enquiry.",
+      ],
+    ],
+    action: ["Discuss AI cost optimization", "/contact?service=ai-optimization"],
+    secondaryAction: ["Try the support ticket experiment", "/work/ai-efficiency"],
+  },
   {
     slug: "client-approval-workflow",
     title: "Which Version Did the Client Approve?",
@@ -226,7 +316,9 @@ export const articles: Article[] = [
 ];
 export function readingTime(article: Article) {
   return (
-    Math.ceil(article.sections.flat().join(" ").split(/\s+/).length / 200) +
+    Math.ceil(article.sections.map(([title, body, extra]) =>
+      [title, body, extra?.prompt].join(" ")
+    ).join(" ").trim().split(/\s+/).length / 200) +
     " min read"
   );
 }
