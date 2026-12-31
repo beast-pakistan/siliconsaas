@@ -21,6 +21,7 @@ export default function Page() {
         <Directory
           links={[
             ["How to offboard contractors", "/blog/offboard-contractors"],
+            ["Hand over recurring automations", "/blog/hand-over-automations"],
             ["Access review checklist", "/blog/access-review-checklist"],
             ["Vespera demo guide", "/docs"],
           ]}

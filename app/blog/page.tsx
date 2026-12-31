@@ -5,7 +5,7 @@ import { meta } from "../../lib/seo";
 export const metadata = meta(
   "/blog",
   "Studio blog",
-  "Read six practical guides to offboarding contractors, managing AI spend, taking over software and defining a first release.",
+  "Practical guides to contractor offboarding, automation handovers, AI costs, software maintenance and planning a first release.",
 );
 export default function Blog() {
   return (
