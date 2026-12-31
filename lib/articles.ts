@@ -7,8 +7,40 @@ export type Article = {
   lead: string;
   sections: Pair[];
   action: Pair;
+  secondaryAction?: Pair;
 };
 export const articles: Article[] = [
+  {
+    slug: "client-approval-workflow",
+    title: "Which Version Did the Client Approve?",
+    category: "Agency operations",
+    published: "2026-12-31",
+    lead: "When sign-off gets buried in email, your team can ship the wrong file. Here’s how SiliconSaaS helps agencies tie each approval to the right version.",
+    sections: [
+      [
+        "One reply, two versions",
+        "At 10 a.m., your designer sends a brochure to the client for approval. At noon, the sales team spots an old price. The designer corrects it and shares a new PDF. At 2 p.m., the client replies to the morning email with “Looks good. Send it to print.”\n\nThe printer needs a file in twenty minutes. The original has the wrong price, and nobody knows whether the client saw the correction. Hold the print run until the client confirms the revised file.",
+      ],
+      [
+        "Make the next request unambiguous",
+        "Send one link to a fixed version and name the person who can sign off. Put the change and the decision in the same message. For example, “Sam, can you approve brochure v4 for print by Thursday? We corrected the price on page 3. Please reply ‘Approve v4 for print’ or tell us what needs to change.”\n\nRecord the reviewer, file link, decision and date together. If the file changes, give the revision a new version number and mark it as awaiting review. Keep the earlier decision with the file it covered.",
+      ],
+      [
+        "When is a client portal worth building?",
+        "Try the message above on your next few jobs. If one project lead can keep the record current and everyone knows where to look, a shared sheet may be enough.\n\nConsider a portal when designers keep chasing account managers for permission to release work, clients review outdated attachments, or someone has to copy each decision into several systems. Look at your last ten jobs. Count how often work stopped while someone tracked down an approval, and how many files needed rework because the team used the wrong version.",
+      ],
+      [
+        "How SiliconSaaS can help",
+        "We build custom client portals for agencies. We start with one recent job and map who uploads a draft, who can comment, who can approve it and who releases it. Then we prototype the review screen with your team.\n\nFor the brochure, we’d show Sam the revised PDF and the price change together. An old link would flag the earlier version and direct Sam to v4. The production team would see which file Sam approved and when. If someone uploads v5, that file waits for its own decision.\n\nWe can keep your reporting spreadsheet through an export and build just the approval step. We test cases like a reviewer opening an old link or a client trying to view another account’s files. You receive the working application, source code, a permissions map and a handover guide.",
+      ],
+      [
+        "Bring us one stalled approval",
+        "Tell us what you deliver, where feedback arrives and who gives the final go-ahead. A short description with names and client details removed is enough to start. We’ll use it to scope the first workflow and identify which tools you can keep.\n\nYou can also try our sample portal below. Open the Northline website project, request changes to the sitemap and check the activity history. The demo uses fictional projects and resets when you reload.",
+      ],
+    ],
+    action: ["Discuss your approval workflow", "/contact?service=custom-software"],
+    secondaryAction: ["Try the client portal demo", "/work/client-platform"],
+  },
   {
     slug: "hand-over-automations",
     title: "How to Hand Over Automations Before a Contractor Leaves",

@@ -62,7 +62,9 @@ export default async function Page(props: Props) {
                 ))}
               </section>
             ))}
-            <Actions items={[a.action]} />
+            <Actions
+              items={a.secondaryAction ? [a.action, a.secondaryAction] : [a.action]}
+            />
           </article>
           <section className="block">
             <h2>Related articles</h2>

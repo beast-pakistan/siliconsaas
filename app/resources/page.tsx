@@ -20,6 +20,10 @@ export default function Page() {
       <Split title="For agencies">
         <Directory
           links={[
+            [
+              "Keep client approvals tied to the right file",
+              "/blog/client-approval-workflow",
+            ],
             ["How to offboard contractors", "/blog/offboard-contractors"],
             ["Hand over recurring automations", "/blog/hand-over-automations"],
             ["Access review checklist", "/blog/access-review-checklist"],
