@@ -10,6 +10,32 @@ export type Article = {
 };
 export const articles: Article[] = [
   {
+    slug: "hand-over-automations",
+    title: "How to Hand Over Automations Before a Contractor Leaves",
+    category: "Agency operations",
+    published: "2026-12-31",
+    lead: "The contractor left on Friday. Monday’s client report arrived on time, but the numbers were a week out of date. How would you catch that before handover?",
+    sections: [
+      [
+        "Work backward from the client’s inbox",
+        "Imagine a weekly report that arrives every Monday at 9 a.m. A scheduled job refreshes a spreadsheet at 8:30. Half an hour later, a second job turns the sheet into a PDF and emails it. If the first job loses access, the second can still send a perfectly formatted copy of stale data.\n\nOpen the last report with the contractor. Pick one number, such as new enquiries, and trace it back to the original records. At each step, ask whose account runs the job, where it reads and writes, and who hears about a failure. Include the time zone for both schedules.",
+      ],
+      [
+        "Check who can run each step",
+        "The agency might own the spreadsheet while the contractor’s account still connects it to the client’s sales system. A quick way to spot the gap is to ask the incoming owner to open the refresh settings and identify the account that reads the sales records.\n\nHave the client authorize a replacement connection with access to the records the report needs. Route failure alerts to a monitored team inbox. If you have to recreate a schedule under a new owner, leave the replacement paused until you’ve tested it.",
+      ],
+      [
+        "Give the new owner a number to find",
+        "In a test copy, point delivery at an internal inbox and start with 12 fictional enquiries from last week. Add one more dated Sunday evening and another dated Monday morning. For a Monday-to-Sunday report, the PDF should show 13. A result of 12 suggests the refresh missed a record. A result of 14 suggests the date filter included the new week.\n\nNow make the test source unavailable and run the sequence again. Check that the team receives an alert and that the old PDF stays in drafts. If the sender only checks whether a file exists, make it require a successful refresh for the expected reporting period before it sends.",
+      ],
+      [
+        "Plan for the first Monday",
+        "At the agreed cutoff, pause the old schedule, enable its replacement and remove the contractor’s access. Check that only one sender is active. Assign someone to compare the first scheduled report with the source before it goes out.\n\nLeave a note the account lead can act on. For example, “Mina checks the refresh every Monday by 8:45 a.m. London time. If it failed, she pauses the 9 a.m. email and tells the client the report will be late. Before sending a corrected copy, she checks the delivery log to avoid a duplicate.”",
+      ],
+    ],
+    action: ["Open the offboarding checklist", "/tools/offboarding-checklist"],
+  },
+  {
     slug: "offboard-contractors",
     title: "How to Offboard Contractors After a Client Project",
     category: "Agency operations",
